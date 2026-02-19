@@ -1,0 +1,30 @@
+{
+  "name": "agent-skill-creator-ts",
+  "version": "1.0.0",
+  "private": true,
+  "description": "TypeScript Agent Skill Creator - Generate production-ready Agent Skills (agentskills.io)",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=20.0.0",
+    "pnpm": ">=10.0.0"
+  },
+  "packageManager": "pnpm@10.27.0",
+  "scripts": {
+    "build": "turbo run build",
+    "dev": "turbo run dev",
+    "lint": "turbo run lint",
+    "test": "turbo run test",
+    "typecheck": "turbo run typecheck",
+    "clean": "turbo run clean",
+    "init-skill": "tsx scripts/init-skill.ts",
+    "validate-skill": "tsx scripts/validate-skill.ts",
+    "security-scan": "tsx scripts/security-scan.ts",
+    "package-skill": "tsx scripts/package-skill.ts"
+  },
+  "devDependencies": {
+    "turbo": "^2.8.0",
+    "typescript": "^5.9.0",
+    "tsx": "^4.21.0"
+  }
+}

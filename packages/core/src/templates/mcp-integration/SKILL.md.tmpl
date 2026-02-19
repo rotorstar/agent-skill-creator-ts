@@ -1,0 +1,95 @@
+---
+name: {{name}}
+description: {{description}}
+{{#if license}}license: {{license}}{{/if}}
+{{#if compatibility}}compatibility: {{compatibility}}{{/if}}
+{{#if metadata}}metadata:
+{{#each metadata}}  {{@key}}: "{{this}}"
+{{/each}}{{/if}}
+---
+
+# {{titleCase name}}
+
+{{description}}
+
+## When to Use
+
+Use this skill when:
+- {{useCases}}
+
+## Prerequisites
+
+- {{mcpServerName}} MCP server installed and configured
+{{#each prerequisites}}
+- {{this}}
+{{/each}}
+
+## Installation & Setup
+
+{{installInstructions}}
+
+## MCP Tool Schemas
+
+{{#each mcpTools}}
+### {{@index}}. `{{this.name}}`
+
+{{this.description}}
+
+**Parameters:**
+
+| Parameter | Type | Required | Default | Description |
+|-----------|------|----------|---------|-------------|
+{{#each this.parameters}}
+| `{{this.name}}` | {{this.type}} | {{this.required}} | {{this.default}} | {{this.description}} |
+{{/each}}
+
+{{/each}}
+
+## Response Schema
+
+```typescript
+{{responseSchema}}
+```
+
+## Examples
+
+{{#each examples}}
+### Example {{@index}}: {{this.title}}
+
+**User Prompt:**
+> {{this.prompt}}
+
+**MCP Tool Call:**
+```json
+{{this.toolCall}}
+```
+
+{{/each}}
+
+## Error Handling
+
+{{#each errors}}
+### {{this.name}}
+{{this.description}}
+**How to Handle:** {{this.resolution}}
+
+{{/each}}
+
+## Anti-Patterns
+
+{{#each antiPatterns}}
+### Do NOT: {{this.title}}
+{{this.description}}
+
+**Do Instead:**
+{{this.alternative}}
+
+{{/each}}
+
+## Platform Reliability
+
+| Platform | Reliability | Notes |
+|----------|------------|-------|
+{{#each platforms}}
+| {{this.name}} | {{this.reliability}} | {{this.notes}} |
+{{/each}}

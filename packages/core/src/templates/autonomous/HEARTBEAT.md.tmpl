@@ -1,0 +1,32 @@
+# Heartbeat Configuration
+
+## Schedule
+
+- **Interval:** Every {{heartbeatInterval}} minutes
+{{#if cronExpression}}- **Cron:** `{{cronExpression}}`{{/if}}
+
+## Check Routine
+
+On each heartbeat, the skill will:
+
+{{#each heartbeatSteps}}
+{{@index}}. {{this}}
+{{/each}}
+
+## Notification Rules
+
+| Condition | Action | Priority |
+|-----------|--------|----------|
+{{#each notificationRules}}
+| {{this.condition}} | {{this.action}} | {{this.priority}} |
+{{/each}}
+
+## Configuration
+
+```yaml
+heartbeat:
+  interval: {{heartbeatInterval}}
+  {{#if cronExpression}}cron: "{{cronExpression}}"{{/if}}
+  retries: 3
+  timeout: 30s
+```

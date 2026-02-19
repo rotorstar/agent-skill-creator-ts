@@ -1,0 +1,55 @@
+---
+name: {{name}}
+description: {{description}}
+{{#if license}}license: {{license}}{{/if}}
+{{#if compatibility}}compatibility: {{compatibility}}{{/if}}
+{{#if metadata}}metadata:
+{{#each metadata}}  {{@key}}: "{{this}}"
+{{/each}}{{/if}}
+{{#if allowedTools}}allowed-tools: {{allowedTools}}{{/if}}
+---
+
+# {{titleCase name}}
+
+{{description}}
+
+## When to Use
+
+Use this skill when:
+- {{useCases}}
+
+## Prerequisites
+
+{{#each prerequisites}}
+- {{this}}
+{{/each}}
+
+## How It Works
+
+{{instructions}}
+
+## Examples
+
+### Example 1: {{exampleTitle}}
+
+**User Prompt:**
+> {{examplePrompt}}
+
+**Expected Behavior:**
+{{exampleBehavior}}
+
+## Error Handling
+
+| Error | Cause | Resolution |
+|-------|-------|------------|
+{{#each errors}}
+| {{this.name}} | {{this.cause}} | {{this.resolution}} |
+{{/each}}
+
+## Anti-Patterns
+
+### What NOT to Do
+
+{{#each antiPatterns}}
+- **{{this.title}}**: {{this.description}}
+{{/each}}

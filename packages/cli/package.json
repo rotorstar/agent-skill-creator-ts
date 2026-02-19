@@ -1,0 +1,26 @@
+{
+  "name": "@skill-creator/cli",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "skill-creator": "./bin/skill-creator.ts"
+  },
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "dev": "tsx bin/skill-creator.ts",
+    "test": "node --test src/**/*.test.ts",
+    "clean": "rm -rf dist"
+  },
+  "dependencies": {
+    "@skill-creator/core": "workspace:*",
+    "citty": "^0.2.1",
+    "@clack/prompts": "^1.0.1"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.0",
+    "tsx": "^4.21.0",
+    "@types/node": "^22.0.0"
+  }
+}

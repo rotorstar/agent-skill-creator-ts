@@ -1,0 +1,52 @@
+---
+name: {{name}}
+description: {{description}}
+{{#if license}}license: {{license}}{{/if}}
+{{#if metadata}}metadata:
+{{#each metadata}}  {{@key}}: "{{this}}"
+{{/each}}{{/if}}
+---
+
+# {{titleCase name}}
+
+{{description}}
+
+## Workflow Overview
+
+```mermaid
+flowchart TD
+{{#each workflowSteps}}
+    {{this.id}}[{{this.label}}]{{#if this.isCheckpoint}} -->|User confirms| {{/if}}{{#if this.next}} --> {{this.next}}{{/if}}
+{{/each}}
+```
+
+## Steps
+
+{{#each workflowSteps}}
+### Step {{@index}}: {{this.label}}
+{{#if this.isCheckpoint}}**USER CHECKPOINT** - Wait for user confirmation before proceeding.
+**Fallback:** {{this.fallbackDefault}}
+{{/if}}
+
+{{this.instructions}}
+
+{{/each}}
+
+## When to Use
+
+Use this skill when:
+- {{useCases}}
+
+## Error Handling
+
+| Error | Cause | Resolution |
+|-------|-------|------------|
+{{#each errors}}
+| {{this.name}} | {{this.cause}} | {{this.resolution}} |
+{{/each}}
+
+## Anti-Patterns
+
+{{#each antiPatterns}}
+- **{{this.title}}**: {{this.description}}
+{{/each}}

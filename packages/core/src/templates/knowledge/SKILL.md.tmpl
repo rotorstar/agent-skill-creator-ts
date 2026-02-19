@@ -1,0 +1,44 @@
+---
+name: {{name}}
+description: {{description}}
+{{#if license}}license: {{license}}{{/if}}
+{{#if metadata}}metadata:
+{{#each metadata}}  {{@key}}: "{{this}}"
+{{/each}}{{/if}}
+---
+
+# {{titleCase name}}
+
+{{description}}
+
+## When to Use
+
+Use this skill when:
+- {{useCases}}
+
+## Key Concepts
+
+{{concepts}}
+
+## Guidelines
+
+{{guidelines}}
+
+## Decision Framework
+
+{{decisionFramework}}
+
+## Checklists
+
+{{#each checklists}}
+### {{this.title}}
+
+{{#each this.items}}
+- [ ] {{this}}
+{{/each}}
+
+{{/each}}
+
+## Quick Reference
+
+{{quickReference}}

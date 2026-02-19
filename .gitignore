@@ -1,0 +1,15 @@
+node_modules/
+dist/
+.next/
+.turbo/
+*.tsbuildinfo
+.env
+.env.local
+.DS_Store
+agent-skill-creator-main
+
+# Build artifacts in source
+packages/core/src/templates/**/*.js
+packages/core/src/templates/**/*.js.map
+packages/core/src/templates/**/*.d.ts
+packages/core/src/templates/**/*.d.ts.map
