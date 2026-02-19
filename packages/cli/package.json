@@ -1,16 +1,42 @@
 {
   "name": "@skill-creator/cli",
   "version": "1.0.0",
-  "private": true,
+  "description": "CLI for Agent Skill Creator - generate, validate, scan, and package Agent Skills",
   "type": "module",
+  "license": "MIT",
+  "author": "rotorstar",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/rotorstar/agent-skill-creator-ts.git",
+    "directory": "packages/cli"
+  },
+  "homepage": "https://github.com/rotorstar/agent-skill-creator-ts#readme",
+  "keywords": [
+    "agent-skills",
+    "skill-creator",
+    "cli",
+    "agentskills",
+    "security-scanner",
+    "owasp"
+  ],
   "bin": {
     "skill-creator": "./bin/skill-creator.ts"
   },
+  "publishConfig": {
+    "bin": {
+      "skill-creator": "./dist/bin/skill-creator.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
   "scripts": {
     "build": "tsc",
     "typecheck": "tsc --noEmit",
     "dev": "tsx bin/skill-creator.ts",
-    "test": "node --test src/**/*.test.ts",
+    "test": "vitest run --passWithNoTests",
     "clean": "rm -rf dist"
   },
   "dependencies": {

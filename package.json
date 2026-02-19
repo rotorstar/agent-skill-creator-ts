@@ -4,6 +4,24 @@
   "private": true,
   "description": "TypeScript Agent Skill Creator - Generate production-ready Agent Skills (agentskills.io)",
   "license": "MIT",
+  "author": "rotorstar",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/rotorstar/agent-skill-creator-ts.git"
+  },
+  "homepage": "https://github.com/rotorstar/agent-skill-creator-ts#readme",
+  "keywords": [
+    "agent-skills",
+    "agentskills",
+    "skill-creator",
+    "security-scanner",
+    "owasp",
+    "ai-bom",
+    "cyclonedx",
+    "claude-code",
+    "openclaw",
+    "clawhub"
+  ],
   "type": "module",
   "engines": {
     "node": ">=20.0.0",
@@ -23,8 +41,10 @@
     "package-skill": "tsx scripts/package-skill.ts"
   },
   "devDependencies": {
+    "@vitest/coverage-v8": "^4.0.18",
+    "tsx": "^4.21.0",
     "turbo": "^2.8.0",
     "typescript": "^5.9.0",
-    "tsx": "^4.21.0"
+    "vitest": "^4.0.18"
   }
 }

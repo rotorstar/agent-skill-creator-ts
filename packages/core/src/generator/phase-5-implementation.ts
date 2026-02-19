@@ -143,7 +143,6 @@ export async function run(input: Input): Promise<void> {
   const parsed = InputSchema.parse(input)
 
   // TODO: Implement skill logic
-  console.log(\`Running ${config.name} with:\`, parsed)
 }
 
 // CLI entry point

@@ -1,8 +1,26 @@
 {
   "name": "@skill-creator/core",
   "version": "1.0.0",
-  "private": true,
+  "description": "Core engine for Agent Skill Creator - schemas, generator pipeline, security scanner, validator, and packager",
   "type": "module",
+  "license": "MIT",
+  "author": "rotorstar",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/rotorstar/agent-skill-creator-ts.git",
+    "directory": "packages/core"
+  },
+  "homepage": "https://github.com/rotorstar/agent-skill-creator-ts#readme",
+  "keywords": [
+    "agent-skills",
+    "agentskills",
+    "skill-creator",
+    "security-scanner",
+    "owasp",
+    "ai-bom",
+    "cyclonedx",
+    "zod"
+  ],
   "main": "src/index.ts",
   "types": "src/index.ts",
   "exports": {
@@ -13,10 +31,45 @@
     "./security": "./src/security/index.ts",
     "./packager": "./src/packager/package-skill.ts"
   },
+  "publishConfig": {
+    "main": "./dist/index.js",
+    "types": "./dist/index.d.ts",
+    "exports": {
+      ".": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "./schemas": {
+        "types": "./dist/schemas/index.d.ts",
+        "default": "./dist/schemas/index.js"
+      },
+      "./generator": {
+        "types": "./dist/generator/pipeline.d.ts",
+        "default": "./dist/generator/pipeline.js"
+      },
+      "./validator": {
+        "types": "./dist/validator/validate-skill.d.ts",
+        "default": "./dist/validator/validate-skill.js"
+      },
+      "./security": {
+        "types": "./dist/security/index.d.ts",
+        "default": "./dist/security/index.js"
+      },
+      "./packager": {
+        "types": "./dist/packager/package-skill.d.ts",
+        "default": "./dist/packager/package-skill.js"
+      }
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
   "scripts": {
     "build": "tsc",
     "typecheck": "tsc --noEmit",
-    "test": "node --test src/**/*.test.ts",
+    "test": "vitest run",
     "clean": "rm -rf dist"
   },
   "dependencies": {
